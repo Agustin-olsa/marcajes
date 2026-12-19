@@ -2,124 +2,261 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Marcajes y saldo de horas</title>
+<title>Control Horario · Marcajes y Saldo</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#3b5bdb">
+<meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Marcajes">
+<meta name="apple-mobile-web-app-title" content="Control Horario">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4f5f9;--card:#fff;--tx:#1d2130;--mu:#6b7186;--bd:#e3e5ee;--ac:#3b5bdb;--acs:#e8edff;--pos:#1a8a4a;--neg:#d0342c;--vac:#7c3aed;--vacs:#f0e8ff;--fes:#eceef4;--hov:#f0f2fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141621;--card:#1e2130;--tx:#eceefa;--mu:#9aa0b8;--bd:#30344a;--ac:#7c93ff;--acs:#262c52;--pos:#4cc983;--neg:#ff7a72;--vac:#b794ff;--vacs:#32254f;--fes:#272a3c;--hov:#262a3f}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#141621;--card:#1e2130;--tx:#eceefa;--mu:#9aa0b8;--bd:#30344a;--ac:#7c93ff;--acs:#262c52;--pos:#4cc983;--neg:#ff7a72;--vac:#b794ff;--vacs:#32254f;--fes:#272a3c;--hov:#262a3f}
+:root{
+  color-scheme:light;
+  --bg:#f8fafc;--card:#ffffff;--subtle:#f1f5f9;
+  --tx:#0f172a;--tx2:#334155;--mu:#64748b;--bd:#e2e8f0;--bd2:#cbd5e1;
+  --ac:#1e293b;--ac-hov:#0f172a;--ac-fg:#ffffff;--acs:#eef2ff;--ac-tx:#3730a3;
+  --pos:#059669;--pos-bg:#ecfdf5;--neg:#dc2626;--neg-bg:#fef2f2;
+  --vac:#6d28d9;--vac-bg:#f5f3ff;--vac-bd:#ddd6fe;
+  --fes:#64748b;--fes-bg:#f8fafc;--fes-bd:#e2e8f0;
+  --wb:#ffffff;--wd:#e2e8f0;
+  --fb:#f0fdf4;--fd:#bbf7d0;
+  --ab:#fffbeb;--ad:#fde68a;
+  --rb:#fef2f2;--rd:#fecaca;
+  --sh:0 1px 2px rgba(15,23,42,.04),0 4px 12px rgba(15,23,42,.03);
+  --r:16px;--rs:10px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0b0f19;--card:#111827;--subtle:#1e293b;
+    --tx:#f8fafc;--tx2:#cbd5e1;--mu:#94a3b8;--bd:#1f2937;--bd2:#334155;
+    --ac:#6366f1;--ac-hov:#818cf8;--ac-fg:#ffffff;--acs:#1e1b4b;--ac-tx:#c7d2fe;
+    --pos:#34d399;--pos-bg:rgba(16,185,129,.12);--neg:#f87171;--neg-bg:rgba(239,68,68,.12);
+    --vac:#c4b5fd;--vac-bg:rgba(139,92,246,.14);--vac-bd:rgba(139,92,246,.35);
+    --fes:#94a3b8;--fes-bg:#0f172a;--fes-bd:#1e293b;
+    --wb:#111827;--wd:#1f2937;
+    --fb:rgba(16,185,129,.08);--fd:rgba(16,185,129,.28);
+    --ab:rgba(245,158,11,.1);--ad:rgba(245,158,11,.35);
+    --rb:rgba(239,68,68,.09);--rd:rgba(239,68,68,.28);
+    --sh:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.22);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b0f19;--card:#111827;--subtle:#1e293b;
+  --tx:#f8fafc;--tx2:#cbd5e1;--mu:#94a3b8;--bd:#1f2937;--bd2:#334155;
+  --ac:#6366f1;--ac-hov:#818cf8;--ac-fg:#ffffff;--acs:#1e1b4b;--ac-tx:#c7d2fe;
+  --pos:#34d399;--pos-bg:rgba(16,185,129,.12);--neg:#f87171;--neg-bg:rgba(239,68,68,.12);
+  --vac:#c4b5fd;--vac-bg:rgba(139,92,246,.14);--vac-bd:rgba(139,92,246,.35);
+  --fes:#94a3b8;--fes-bg:#0f172a;--fes-bd:#1e293b;
+  --wb:#111827;--wd:#1f2937;
+  --fb:rgba(16,185,129,.08);--fd:rgba(16,185,129,.28);
+  --ab:rgba(245,158,11,.1);--ad:rgba(245,158,11,.35);
+  --rb:rgba(239,68,68,.09);--rd:rgba(239,68,68,.28);
+  --sh:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.22);
+}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:16px}
-header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
-h1{font-size:21px;margin:0}
-.badge{font-size:12px;color:var(--mu);background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:4px 10px}
-.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
-.card h2{font-size:14px;margin:0 0 10px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
-.nav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.nav h2{flex:1;text-align:center;margin:0;font-size:17px;color:var(--tx);text-transform:none;letter-spacing:0}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--bd);background:var(--card);border-radius:9px;padding:8px 12px}
-button:hover{background:var(--hov)}
-button.p{background:var(--ac);border-color:var(--ac);color:#fff}
-button.p:hover{filter:brightness(1.1);background:var(--ac)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--tx);
+  font:14px/1.45 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 18px 40px}
+
+header{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--bd);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:var(--ac);color:var(--ac-fg);
+  display:grid;place-items:center;font-weight:700;font-size:16px;
+  box-shadow:var(--sh);
+}
+h1{font-size:18px;font-weight:700;letter-spacing:-.02em;margin:0}
+.h-sub{font-size:12px;color:var(--mu);margin:0}
+.h-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{
+  font-size:12px;font-weight:500;color:var(--tx2);
+  background:var(--card);border:1px solid var(--bd);
+  border-radius:999px;padding:5px 12px;display:inline-flex;align-items:center;gap:6px;
+}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{
+  background:var(--card);border:1px solid var(--bd);border-radius:var(--r);
+  padding:18px;margin-bottom:16px;box-shadow:var(--sh);
+}
+.card h2{
+  font-size:11px;font-weight:700;margin:0 0 12px;
+  color:var(--mu);text-transform:uppercase;letter-spacing:.08em;
+}
+
+.hero{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+}
+.hero-left{display:flex;flex-direction:column;gap:2px}
+.hero-clock{
+  font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.05;
+  font-variant-numeric:tabular-nums;color:var(--tx);
+}
+.hero-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#bt{
+  font-size:15px;font-weight:600;padding:12px 24px;border-radius:12px;
+  min-width:168px;letter-spacing:-.01em;
+}
+
+.w{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.w .card{margin:0}
+.big{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.sm{font-size:12px;color:var(--mu)}
+
+button,input,select,textarea{font:inherit;color:inherit}
+button{
+  cursor:pointer;border:1px solid var(--bd);background:var(--card);
+  border-radius:var(--rs);padding:8px 13px;font-weight:500;
+  transition:background .15s,border-color .15s,transform .05s;
+}
+button:hover{background:var(--subtle);border-color:var(--bd2)}
+button:active{transform:translateY(1px)}
+button.p{background:var(--ac);border-color:var(--ac);color:var(--ac-fg)}
+button.p:hover{background:var(--ac-hov);border-color:var(--ac-hov)}
 button.v{background:var(--vac);border-color:var(--vac);color:#fff}
-input,select{border:1px solid var(--bd);background:var(--bg);border-radius:9px;padding:8px 10px;min-width:0}
-.inc-chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--acs);color:var(--ac);margin-left:6px}
-.loc-link{font-size:12px;color:var(--ac);text-decoration:none;white-space:nowrap}
-.loc-link:hover{text-decoration:underline}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.dow{text-align:center;font-size:12px;color:var(--mu);padding:2px 0}
-.day{min-height:72px;padding:4px;border-radius:9px;text-align:left;display:flex;flex-direction:column;gap:1px;background:var(--bg);border:1px solid transparent;overflow:hidden}
-.day.o{visibility:hidden}
-.day.fes{background:var(--fes)}
-.day.vac{background:var(--vacs)}
-.day.today .n{background:var(--ac);color:#fff;border-radius:99px;padding:0 6px}
-:root{--wb:#e6efff;--wd:#aac4f5;--fb:#e3f6ea;--fd:#9fd8b4;--rb:#fde7e6;--rd:#f2aaa6}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wb:#1f2a4d;--wd:#3d54a0;--fb:#1b3326;--fd:#2f7a4f;--rb:#3b1f23;--rd:#8a3b42}}
-:root[data-theme="dark"]{--wb:#1f2a4d;--wd:#3d54a0;--fb:#1b3326;--fd:#2f7a4f;--rb:#3b1f23;--rd:#8a3b42}
+button.v:hover{filter:brightness(1.08)}
+input,select,textarea{
+  border:1px solid var(--bd);background:var(--bg);
+  border-radius:var(--rs);padding:8px 11px;min-width:0;
+  transition:border-color .15s,box-shadow .15s;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--acs);
+}
+textarea{width:100%;resize:vertical}
+
+.bar{height:8px;background:var(--subtle);border-radius:999px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--pos);border-radius:999px;transition:width .3s ease}
+.bar.full i{background:#d97706}
+.bar.over i{background:var(--neg)}
+
+.nav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.nav h2{flex:1;text-align:center;margin:0;font-size:16px;font-weight:700;color:var(--tx);text-transform:none;letter-spacing:-.01em}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{text-align:center;font-size:11px;font-weight:600;color:var(--mu);padding:4px 0;text-transform:uppercase;letter-spacing:.05em}
+.day{
+  min-height:76px;padding:7px;border-radius:11px;text-align:left;
+  display:flex;flex-direction:column;gap:2px;
+  background:var(--bg);border:1px solid var(--bd);overflow:hidden;
+  transition:border-color .15s,background .15s;
+}
+.day.o{visibility:hidden;border:none;background:none}
 .day.wk{background:var(--wb);border-color:var(--wd)}
 .day.fri{background:var(--fb);border-color:var(--fd)}
+.day.af{background:var(--ab);border-color:var(--ad)}
 .day.fes{background:var(--rb);border-color:var(--rd)}
-.day.fes .t{color:var(--neg)}
-.b.pos,.b.neg{border-radius:99px;padding:0 6px;align-self:flex-start}
-.b.pos{background:color-mix(in srgb,var(--pos) 18%,transparent)}
-.b.neg{background:color-mix(in srgb,var(--neg) 18%,transparent)}
-li input[type=time]{width:120px}
-.sum.tt{flex-wrap:wrap}
-:root{--ab:#fff3c4;--ad:#e6c24a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ab:#3d3414;--ad:#9a7d1c}}
-:root[data-theme="dark"]{--ab:#3d3414;--ad:#9a7d1c}
-.day.af{background:var(--ab)}.day.af:not(.sel){border-color:var(--ad)}
-.wr{display:flex;align-items:center;gap:10px;margin-bottom:6px}.wr>span{width:62px}.wr b{width:64px;text-align:right}
-.wb{flex:1;height:12px;background:var(--fes);border-radius:99px;overflow:hidden}.wb i{display:block;height:100%;border-radius:99px}.wb i.pos{background:var(--pos)}.wb i.neg{background:var(--neg)}
-textarea{font:inherit;color:inherit;border:1px solid var(--bd);background:var(--bg);border-radius:9px;padding:8px 10px;width:100%;resize:vertical}
-#ud{pointer-events:none;display:flex;gap:10px;align-items:center;bottom:calc(64px + env(safe-area-inset-bottom,0px))}#ud.on{pointer-events:auto}#ud button{padding:2px 10px;background:transparent;color:inherit;border-color:currentColor}.sum.tt>div{min-width:120px}
-.bar{height:10px;background:var(--fes);border-radius:99px;overflow:hidden;margin-top:12px}
-.bar i{display:block;height:100%;background:var(--pos);border-radius:99px}
-.bar.full i{background:#e0a100}
-.bar.over i{background:var(--neg)}
+.day.vac{background:var(--vac-bg);border-color:var(--vac-bd)}
+.day.today .n{background:var(--ac);color:var(--ac-fg);border-radius:999px;padding:1px 7px;font-weight:700}
 .day.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--acs)}
-.n{font-weight:600;font-size:13px;align-self:flex-start}
-.t{font-size:11px;font-weight:700;color:var(--mu)}
+.n{font-weight:600;font-size:12.5px;align-self:flex-start;color:var(--tx)}
+.t{font-size:10px;font-weight:700;color:var(--mu);letter-spacing:.03em}
+.day.fes .t{color:var(--neg)}
 .day.vac .t{color:var(--vac)}
-.h{font-size:12px}
-.b{font-size:12px;font-weight:700}
+.h{font-size:11.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.b{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;border-radius:999px;padding:0 6px;align-self:flex-start;margin-top:auto}
+.b.pos{background:var(--pos-bg);color:var(--pos)}
+.b.neg{background:var(--neg-bg);color:var(--neg)}
 .pos{color:var(--pos)}.neg{color:var(--neg)}.zero{color:var(--mu)}
-@media(max-width:520px){.day{min-height:56px;padding:2px}.h,.b,.t{font-size:10px}.wrap{padding:10px}}
+@media(max-width:560px){
+  .wrap{padding:12px 10px 32px}
+  .day{min-height:58px;padding:4px;border-radius:9px}
+  .h,.b,.t{font-size:10px}
+  .hero-clock{font-size:32px}
+  .w{grid-template-columns:1fr}
+}
+
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.row label{font-size:13px;color:var(--mu)}
-#tm{width:130px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums}
-.w{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.w{margin-bottom:14px}.w .card{margin:0}
-.big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
-.sm{font-size:12px;color:var(--mu)}
-.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--fes);color:var(--mu)}
-.chip.vac{background:var(--vacs);color:var(--vac)}
+.row label{font-size:12.5px;font-weight:500;color:var(--mu)}
+#tm{width:128px;text-align:center;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--subtle);color:var(--tx2)}
+.chip.vac{background:var(--vac-bg);color:var(--vac)}
+.inc-chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--acs);color:var(--ac-tx);margin-left:6px}
+.loc-link{font-size:11.5px;font-weight:600;color:var(--ac-tx);background:var(--acs);padding:2px 8px;border-radius:999px;text-decoration:none;margin-left:6px;white-space:nowrap}
+.loc-link:hover{filter:brightness(.95)}
+
 ul{list-style:none;margin:0 0 10px;padding:0}
-li{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid var(--bd);border-radius:9px;margin-bottom:6px}
-li b{font-size:17px;font-variant-numeric:tabular-nums}
-li span{flex:1;color:var(--mu);font-size:13px}
-li button{padding:3px 9px}li button.del{color:var(--neg);padding:4px 7px;display:flex}
-.sum{display:flex;justify-content:space-between;gap:8px;text-align:center}
-.sum div{flex:1;background:var(--bg);border-radius:9px;padding:8px}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
+li{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;
+  border:1px solid var(--bd);background:var(--bg);
+  border-radius:var(--rs);margin-bottom:7px;
+}
+li b{font-size:15px;font-variant-numeric:tabular-nums}
+li span{flex:1;color:var(--mu);font-size:12.5px}
+li input[type=time]{width:118px}
+li button{padding:4px 9px;font-size:12.5px}
+li button.del{color:var(--neg);padding:4px 7px;display:flex;border-color:transparent;background:transparent}
+li button.del:hover{background:var(--neg-bg)}
+.sum{display:flex;justify-content:space-between;gap:10px;text-align:center}
+.sum div{flex:1;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.sum.tt{flex-wrap:wrap}.sum.tt>div{min-width:120px}
+.wr{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.wr>span{width:64px;font-variant-numeric:tabular-nums}
+.wr b{width:68px;text-align:right;font-variant-numeric:tabular-nums}
+.wb{flex:1;height:10px;background:var(--subtle);border-radius:999px;overflow:hidden}
+.wb i{display:block;height:100%;border-radius:999px}
+.wb i.pos{background:var(--pos)}.wb i.neg{background:var(--neg)}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);background:var(--tx);color:var(--bg);
+  padding:9px 16px;border-radius:999px;font-size:13px;font-weight:500;
+  opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:var(--sh);z-index:50;
+}
 .toast.on{opacity:1}
-.auth-box{max-width:440px;margin:40px auto}
+#ud{pointer-events:none;display:flex;gap:10px;align-items:center;bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+#ud.on{pointer-events:auto}#ud button{padding:3px 10px;background:transparent;color:inherit;border-color:currentColor}
+.auth-box{max-width:420px;margin:56px auto;padding:26px}
 .auth-box input{width:100%}
-.auth-err{color:var(--neg);font-size:13px;margin:6px 0 0;min-height:18px}
+.auth-err{color:var(--neg);font-size:13px;margin:8px 0 0;min-height:18px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1>⏱️ Marcajes y saldo de horas</h1>
-  <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">⏱</div>
+    <div>
+      <h1>Control Horario</h1>
+      <p class="h-sub">Marcajes, incidencias y saldo</p>
+    </div>
+  </div>
+  <div class="h-actions">
     <span class="badge" id="st">Cargando…</span>
-    <label class="badge" style="cursor:pointer"><input type="checkbox" id="gpsToggle" checked style="vertical-align:middle;margin-right:4px">📍 GPS</label>
+    <label class="badge" style="cursor:pointer"><input type="checkbox" id="gpsToggle" checked style="vertical-align:middle;margin:0"> 📍 GPS</label>
     <button id="logout" hidden>Salir</button>
     <button id="th" title="Cambiar modo claro u oscuro" aria-label="Cambiar modo claro u oscuro">🌓</button>
-  </span>
+  </div>
 </header>
 
 <section class="card auth-box" id="authCard" hidden>
   <h2>Acceso con cuenta</h2>
-  <p class="sm" style="margin:0 0 12px">Inicia sesión con tu correo y contraseña de Firebase para sincronizar tus marcajes.</p>
+  <p class="sm" style="margin:0 0 16px">Inicia sesión con tu correo y contraseña de Firebase para sincronizar tus marcajes.</p>
   <form id="authForm">
     <div class="row"><label for="email">Correo electrónico</label><input type="email" id="email" required autocomplete="email" placeholder="nombre@ejemplo.com"></div>
     <div class="row"><label for="pass">Contraseña</label><input type="password" id="pass" required autocomplete="current-password" minlength="6" placeholder="••••••••"></div>
-    <div class="row" style="margin-bottom:0">
+    <div class="row" style="margin:14px 0 0">
       <button type="submit" class="p" id="loginBtn">Entrar</button>
       <button type="button" id="regBtn">Crear cuenta</button>
       <button type="button" id="localBtn">Modo local</button>
@@ -129,50 +266,94 @@ li button{padding:3px 9px}li button.del{color:var(--neg);padding:4px 7px;display
 </section>
 
 <div id="appRoot" hidden>
-<div class="card"><div class="row" style="justify-content:space-between;margin:0"><h2 style="margin:0">Hoy</h2><span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span id="clk" style="font-size:28px;font-weight:800;font-variant-numeric:tabular-nums" aria-label="Hora actual">--:--</span><select id="incSel" aria-label="Código de incidencia"><option value="">Normal (E/S)</option><option value="002">002 - Salida Trabajo</option></select><button class="p" id="bt" style="font-size:17px;padding:12px 22px">Marcar entrada</button></span></div><div class="bar" id="hbar"><i style="width:0"></i></div><p class="sm" id="hn" style="margin:8px 0 0"></p></div>
+<div class="card">
+  <div class="hero">
+    <div class="hero-left">
+      <h2 style="margin:0">Jornada de hoy</h2>
+      <span id="clk" class="hero-clock" aria-label="Hora actual">--:--</span>
+    </div>
+    <div class="hero-controls">
+      <select id="incSel" aria-label="Código de incidencia">
+        <option value="">Normal (Entrada/Salida)</option>
+        <option value="002">002 - Salida Trabajo</option>
+      </select>
+      <button class="p" id="bt">Marcar entrada</button>
+    </div>
+  </div>
+  <div class="bar" id="hbar"><i style="width:0"></i></div>
+  <p class="sm" id="hn" style="margin:10px 0 0"></p>
+</div>
+
 <div class="w">
-<div class="card"><h2>Semana</h2><div class="big" id="wb"></div><div class="sm" id="wd"></div></div>
-<div class="card"><h2>Mes</h2><div class="big" id="mb"></div><div class="sm" id="md"></div></div>
+  <div class="card"><h2>Saldo semanal</h2><div class="big" id="wb"></div><div class="sm" id="wd" style="margin-top:4px"></div></div>
+  <div class="card"><h2>Saldo mensual</h2><div class="big" id="mb"></div><div class="sm" id="md" style="margin-top:4px"></div></div>
 </div>
+
 <div class="card" id="ttc"><h2 id="tth2">Teletrabajo</h2><div id="tt"></div></div>
+
 <div class="grid">
+  <div class="card">
+    <h2 id="dt">Día</h2>
+    <div class="row"><label for="dp">Fecha</label><input type="date" id="dp"><span id="chip"></span></div>
+    <div class="row">
+      <input type="time" id="tm" step="60" aria-label="Hora HH:MM">
+      <select id="incAdd" aria-label="Incidencia del marcaje">
+        <option value="">Normal</option>
+        <option value="002">002 - Salida Trabajo</option>
+      </select>
+      <button class="p" id="add">Añadir</button>
+      <button id="now">Ahora</button>
+    </div>
+    <div class="row" style="margin-top:-2px"><label><input type="checkbox" id="tele"> 🏠 Teletrabajo este día</label><span class="sm" id="tth"></span></div>
+    <h2 style="margin-top:18px">Marcajes del día</h2>
+    <ul id="ml"></ul>
+    <h2 style="margin-top:18px">Nota del día</h2>
+    <textarea id="nota" rows="2" maxlength="300" placeholder="Ej.: cita médica, visita al cliente…" aria-label="Nota del día"></textarea>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>Resumen del día</h2>
+      <div class="sum" id="sum"></div>
+      <p class="sm" id="note" style="margin:10px 0 0"></p>
+    </div>
+    <div class="card">
+      <h2>Vacaciones</h2>
+      <div class="row"><label><input type="radio" name="vm" value="1" checked> Un solo día</label><label><input type="radio" name="vm" value="2"> Periodo</label></div>
+      <div class="row"><label for="vf" id="vl">Día</label><input type="date" id="vf"><span id="hw" hidden><label for="hs">Hasta</label> <input type="date" id="hs"></span></div>
+      <div class="row" style="margin-bottom:8px"><button class="v" id="vac">Marcar vacaciones</button><button id="unv">Quitar</button></div>
+      <p class="sm" style="margin:0">Los fines de semana y festivos se omiten automáticamente.</p>
+    </div>
+    <div class="card">
+      <h2>Días pendientes</h2>
+      <p class="sm" id="pdn" style="margin:0 0 10px"></p>
+      <ul id="pd" style="margin:0"></ul>
+    </div>
+  </div>
+</div>
+
 <div class="card">
-<h2 id="dt">Día</h2>
-<div class="row"><label for="dp">Día</label><input type="date" id="dp"><span id="chip"></span></div>
-<div class="row"><input type="time" id="tm" step="60" aria-label="Hora HH:MM"><select id="incAdd" aria-label="Incidencia del marcaje"><option value="">Normal</option><option value="002">002 - Salida Trabajo</option></select><button class="p" id="add">Añadir hora</button><button id="now">Marcar ahora</button></div>
-<div class="row" style="margin-top:-2px"><label><input type="checkbox" id="tele"> 🏠 Teletrabajo este día</label><span class="sm" id="tth"></span></div>
-<h2 style="margin-top:16px">Marcajes del día</h2>
-<ul id="ml"></ul>
-<h2 style="margin-top:16px">Nota del día</h2><textarea id="nota" rows="2" maxlength="300" placeholder="Ej.: cita médica, visita al cliente…" aria-label="Nota del día"></textarea>
+  <div class="nav">
+    <button id="pm" aria-label="Mes anterior">‹</button>
+    <h2 id="mt"></h2>
+    <button id="nm" aria-label="Mes siguiente">›</button>
+    <button id="td">Hoy</button>
+  </div>
+  <div class="cal" id="cal"></div>
+  <p class="sm" style="margin:12px 0 0">Pulsa un día para seleccionarlo. Los días laborables pasados sin marcajes restan saldo; hoy cuenta en cuanto tenga marcajes y los futuros no suman. El cómputo arranca como mínimo a las 07:30.</p>
+  <p class="sm" style="margin:6px 0 0">⬜ L–J (9 h) · 🟩 Viernes (6 h) · 🟨 Víspera Festivo (6 h) · 🟥 Festivo (FES) · 🟪 Vacaciones (VAC)</p>
+  <div class="row" style="margin:12px 0 0">
+    <button id="exp">⬇️ Exportar CSV</button>
+    <button id="exppdf">📄 Exportar PDF</button>
+  </div>
 </div>
-<div>
-<div class="card">
-<h2>Resumen del día</h2>
-<div class="sum" id="sum"></div>
-<p class="sm" id="note" style="margin:8px 0 0"></p>
-</div>
-<div class="card">
-<h2>Vacaciones</h2>
-<div class="row"><label><input type="radio" name="vm" value="1" checked> Un solo día</label><label><input type="radio" name="vm" value="2"> Periodo</label></div>
-<div class="row"><label for="vf" id="vl">Día</label><input type="date" id="vf"><span id="hw" hidden><label for="hs">Hasta</label> <input type="date" id="hs"></span></div>
-<div class="row"><button class="v" id="vac">Marcar vacaciones</button><button id="unv">Quitar</button></div>
-<p class="sm" style="margin:0">Los fines de semana y festivos se saltan.</p>
-</div>
-<div class="card"><h2>Días pendientes</h2><p class="sm" id="pdn" style="margin:0 0 8px"></p><ul id="pd" style="margin:0"></ul></div>
-</div>
-</div>
-<div class="card">
-<div class="nav"><button id="pm" aria-label="Mes anterior">‹</button><h2 id="mt"></h2><button id="nm" aria-label="Mes siguiente">›</button><button id="td">Hoy</button></div>
-<div class="cal" id="cal"></div>
-<p class="sm" style="margin:10px 0 0">Pulsa un día para seleccionarlo. Los días laborables pasados sin marcajes cuentan como saldo negativo; hoy cuenta en cuanto tenga marcajes y los días futuros no suman. El cómputo empieza como mínimo a las 07:30.</p>
-<p class="sm" style="margin:6px 0 0">🟦 Lunes a jueves (9 h) · 🟩 Viernes (6 h) · 🟨 Víspera Festivo (6 h) · 🟥 Festivo (FES) · 🟪 Vacaciones (VAC)</p>
-<div class="row" style="margin:10px 0 0"><button id="exp">⬇️ Exportar mes (CSV)</button> <button id="exppdf">📄 Exportar mes (PDF)</button></div>
-</div>
+
 <div class="card"><h2>Saldo acumulado por meses</h2><div id="acc"></div></div>
 <div class="card"><h2 id="wkh">Saldo por semanas</h2><div id="wkc"></div></div>
+<p class="sm" style="text-align:center;margin-top:8px">v22 · Control Horario · Firebase</p>
 </div>
-<p class="sm" style="text-align:center">v21 · Firebase</p>
 </div>
+
 <div class="toast" id="ud"><span>Marcaje borrado</span><button id="udb">Deshacer</button></div>
 <div class="toast" id="toast"></div>
 
@@ -333,11 +514,11 @@ function render(){
  $("chip").innerHTML=i.type==="fes"?`<span class="chip">Festivo / fin de semana</span>`:i.type==="vac"?`<span class="chip vac">Vacaciones</span>`:i.af?`<span class="chip" style="background:var(--ab);color:var(--tx)">Víspera Festivo · 6 h</span>`:"";
  $("ml").innerHTML=i.mk.length?i.mk.map((t,k)=>{
   const code=i.inc[t]||"";
-  const tag=code?` <span class="inc-chip">${INC_LABELS[code]||code}</span>`:"";
+  const tag=code?`<span class="inc-chip">${INC_LABELS[code]||code}</span>`:"";
   const loc=i.locs[t];
-  const locLink=loc?` <a class="loc-link" href="https://maps.google.com/?q=${loc.lat},${loc.lon}" target="_blank" rel="noopener" title="Precisión ${loc.acc||0} m">📍 Mapa</a>`:"";
-  return k===editK?`<li><input type="time" id="ei" value="${editV}" step="60" aria-label="Nueva hora"><span>${k%2?"Salida":"Entrada"}${tag}</span><button class="p" data-ok="1" title="Guardar" aria-label="Guardar cambio">✓</button><button data-no="1" title="Cancelar" aria-label="Cancelar">↩</button></li>`:`<li><b>${t}</b><span>${k%2?"Salida":"Entrada"}${tag}${locLink}</span><button data-ed="${k}" title="Editar hora" aria-label="Editar marcaje ${t}">✏️</button><button class="del" data-k="${k}" title="Eliminar marcaje" aria-label="Borrar marcaje ${t}">${delK===k?"¿Borrar?":""}<svg style="${delK===k?'display:none':''}" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><line x1="4.5" y1="4.5" x2="15.5" y2="15.5" stroke="currentColor" stroke-width="2"/></svg></button></li>`;
- }).join(""):`<li><span>Sin marcajes este día.</span></li>`;
+  const locLink=loc?`<a class="loc-link" href="https://maps.google.com/?q=${loc.lat},${loc.lon}" target="_blank" rel="noopener" title="Precisión ${loc.acc||0} m">📍 Mapa</a>`:"";
+  return k===editK?`<li><input type="time" id="ei" value="${editV}" step="60" aria-label="Nueva hora"><span>${k%2?"Salida":"Entrada"}${tag}</span><button class="p" data-ok="1" title="Guardar" aria-label="Guardar cambio">✓</button><button data-no="1" title="Cancelar" aria-label="Cancelar">↩</button></li>`:`<li><b>${t}</b><span>${k%2?"Salida":"Entrada"}${tag}${locLink}</span><button data-ed="${k}" title="Editar hora" aria-label="Editar marcaje ${t}">✏️</button><button class="del" data-k="${k}" title="Eliminar marcaje" aria-label="Borrar marcaje ${t}">${delK===k?"¿Borrar?":""}<svg style="${delK===k?'display:none':''}" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="6" y1="6" x2="14" y2="14" stroke="currentColor" stroke-width="1.8"/><line x1="14" y1="6" x2="6" y2="14" stroke="currentColor" stroke-width="1.8"/></svg></button></li>`;
+ }).join(""):`<li><span>Sin marcajes registrados este día.</span></li>`;
  const bal=i.type==="work"?i.w-i.theo:0;
  $("sum").innerHTML=`<div><div class="sm">Realizadas</div><b>${fm(i.w)}</b></div><div><div class="sm">Teóricas</div><b>${fm(i.theo)}</b></div><div><div class="sm">Saldo</div><b class="${cl(bal)}">${sg(bal)}</b></div>`;
  $("note").textContent=i.live?"Número impar de marcajes: se cuenta desde las 07:30 hasta la hora actual.":(sel===td&&i.type==="work"&&i.mk.length?"Hoy cuenta con lo marcado hasta ahora (desde las 07:30): el saldo es provisional.":"");
@@ -349,7 +530,7 @@ function ttw(){
  const n=days.length,rest=max-n,over=n>max,full=n===max;
  const msg=over?"Has superado el máximo permitido en "+(n-max)+(n-max===1?" día":" días")+". Puedes seguir marcando.":full?"Has alcanzado el máximo de "+max+" días este mes.":(rest===1?"⚠️ ":"")+"Te quedan "+rest+(rest===1?" día":" días")+" de teletrabajo este mes.";
  $("tth2").textContent="Teletrabajo · "+$("mt").textContent;
- $("tt").innerHTML='<div class="sum tt"><div><div class="sm">Total días permitidos</div><b class="big">'+max+'</b></div><div><div class="sm">Total días disfrutados</div><b class="big '+(over?"neg":"")+'">'+n+'</b></div><div><div class="sm">Disponibles</div><b class="big '+(full||over?"zero":"pos")+'">'+Math.max(rest,0)+'</b></div><div><div class="sm">Días de exceso</div><b class="big '+(over?"neg":"zero")+'">'+Math.max(n-max,0)+'</b>'+(over?'<span class="sm" style="display:block">Días: '+days.slice(max).join(", ")+'</span>':'')+'</div></div><div class="bar '+(over?"over":full?"full":"")+'"><i style="width:'+Math.min(100,Math.round(n/max*100))+'%"></i></div><p class="sm" style="margin:8px 0 0">'+msg+(days.length?" Días: "+days.join(", ")+".":"")+" Total en "+y+": "+Object.keys(TT).filter(k=>k.slice(0,4)===String(y)&&info(k).type==="work").length+" días."+'</p>';
+ $("tt").innerHTML='<div class="sum tt"><div><div class="sm">Permitidos</div><b class="big">'+max+'</b></div><div><div class="sm">Disfrutados</div><b class="big '+(over?"neg":"")+'">'+n+'</b></div><div><div class="sm">Disponibles</div><b class="big '+(full||over?"zero":"pos")+'">'+Math.max(rest,0)+'</b></div><div><div class="sm">Exceso</div><b class="big '+(over?"neg":"zero")+'">'+Math.max(n-max,0)+'</b>'+(over?'<span class="sm" style="display:block">Días: '+days.slice(max).join(", ")+'</span>':'')+'</div></div><div class="bar '+(over?"over":full?"full":"")+'"><i style="width:'+Math.min(100,Math.round(n/max*100))+'%"></i></div><p class="sm" style="margin:10px 0 0">'+msg+(days.length?" Días: "+days.join(", ")+".":"")+" Total en "+y+": "+Object.keys(TT).filter(k=>k.slice(0,4)===String(y)&&info(k).type==="work").length+" días."+'</p>';
  const t=info(sel),c=$("tele");c.checked=!!TT[sel];c.disabled=t.type!=="work";$("tth").textContent=t.type==="work"?"":"(solo días laborables)";
 }
 function acc(){
@@ -362,7 +543,7 @@ function acc(){
   const T=totals(d,new Date(d.getFullYear(),d.getMonth()+1,0));tw+=T.w;tt+=T.t;tb+=T.b;
   h='<li><b>'+(s=>s[0].toUpperCase()+s.slice(1))(d.toLocaleDateString("es-ES",{month:"long",year:"numeric"}))+'</b><span>'+fm(T.w)+' de '+fm(T.t)+' h</span><b class="'+cl(T.b)+'">'+sg(T.b)+'</b></li>'+h;
  }
- $("acc").innerHTML='<div class="sum" style="margin-bottom:10px"><div><div class="sm">Saldo acumulado</div><b class="big '+cl(tb)+'">'+sg(tb)+'</b></div><div><div class="sm">Realizadas / teóricas</div><b>'+fm(tw)+' / '+fm(tt)+'</b></div></div><ul style="margin:0">'+h+'</ul>';
+ $("acc").innerHTML='<div class="sum" style="margin-bottom:12px"><div><div class="sm">Saldo acumulado</div><b class="big '+cl(tb)+'">'+sg(tb)+'</b></div><div><div class="sm">Realizadas / teóricas</div><b>'+fm(tw)+' / '+fm(tt)+'</b></div></div><ul style="margin:0">'+h+'</ul>';
 }
 function hoy(){
  const td=today(),i=info(td),odd=i.mk.length%2===1,bar=$("hbar"),f=bar.firstElementChild;
@@ -459,7 +640,7 @@ function enterLocalMode(){
  uid=null;mode="local";dirty={};tdirty={};ndirty={};
  loadLocal();
  $("authCard").hidden=true;$("appRoot").hidden=false;$("logout").hidden=false;
- $("st").textContent="💾 Guardado solo en este navegador";
+ $("st").textContent="💾 Solo en este navegador";
  render();
 }
 
