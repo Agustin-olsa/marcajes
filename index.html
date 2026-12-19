@@ -2,11 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Control Horario · Marcajes y Saldo</title>
+<title>Control Horario · v23</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#f7f6f3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Control Horario">
@@ -17,18 +17,30 @@
 <style>
 :root{
   color-scheme:light;
-  --bg:#f8fafc;--card:#ffffff;--subtle:#f1f5f9;
-  --tx:#0f172a;--tx2:#334155;--mu:#64748b;--bd:#e2e8f0;--bd2:#cbd5e1;
-  --ac:#1e293b;--ac-hov:#0f172a;--ac-fg:#ffffff;--acs:#eef2ff;--ac-tx:#3730a3;
-  --pos:#059669;--pos-bg:#ecfdf5;--neg:#dc2626;--neg-bg:#fef2f2;
-  --vac:#6d28d9;--vac-bg:#f5f3ff;--vac-bd:#ddd6fe;
-  --fes:#64748b;--fes-bg:#f8fafc;--fes-bd:#e2e8f0;
-  --wb:#ffffff;--wd:#e2e8f0;
-  --fb:#f0fdf4;--fd:#bbf7d0;
+  --bg:#f7f6f3;
+  --bg-glass:rgba(247,246,243,.82);
+  --card:#ffffff;
+  --subtle:#f1f0ec;
+  --tx:#191918;
+  --tx2:#57534e;
+  --mu:#8a857e;
+  --bd:#e8e6e1;
+  --bd2:#d6d3cb;
+  --ac:#191918;
+  --ac-hov:#37352f;
+  --ac-fg:#ffffff;
+  --acs:#eceae4;
+  --ac-tx:#191918;
+  --pos:#0f766e;--pos-bg:#eefaf7;
+  --neg:#be123c;--neg-bg:#fff1f2;
+  --vac:#6d28d9;--vac-bg:#f5f3ff;--vac-bd:#e9d5ff;
+  --wb:#ffffff;--wd:#e8e6e1;
+  --fb:#f0fdf4;--fd:#d1fae5;
   --ab:#fffbeb;--ad:#fde68a;
-  --rb:#fef2f2;--rd:#fecaca;
-  --sh:0 1px 2px rgba(15,23,42,.04),0 4px 12px rgba(15,23,42,.03);
-  --r:16px;--rs:10px;
+  --rb:#fff1f2;--rd:#fecdd3;
+  --sh:0 1px 2px rgba(25,25,24,.04),0 6px 20px rgba(25,25,24,.035);
+  --sh-drag:0 14px 36px rgba(25,25,24,.12);
+  --r:20px;--rs:12px;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -36,98 +48,168 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#0b0f19;--card:#111827;--subtle:#1e293b;
-    --tx:#f8fafc;--tx2:#cbd5e1;--mu:#94a3b8;--bd:#1f2937;--bd2:#334155;
-    --ac:#6366f1;--ac-hov:#818cf8;--ac-fg:#ffffff;--acs:#1e1b4b;--ac-tx:#c7d2fe;
-    --pos:#34d399;--pos-bg:rgba(16,185,129,.12);--neg:#f87171;--neg-bg:rgba(239,68,68,.12);
+    --bg:#141413;
+    --bg-glass:rgba(20,20,19,.82);
+    --card:#1d1d1b;
+    --subtle:#262624;
+    --tx:#f5f5f4;
+    --tx2:#d6d3d1;
+    --mu:#9a968f;
+    --bd:#2d2d2a;
+    --bd2:#3f3f3a;
+    --ac:#f5f5f4;
+    --ac-hov:#e7e5e4;
+    --ac-fg:#141413;
+    --acs:#2c2c29;
+    --ac-tx:#f5f5f4;
+    --pos:#2dd4bf;--pos-bg:rgba(45,212,191,.12);
+    --neg:#fb7185;--neg-bg:rgba(251,113,133,.12);
     --vac:#c4b5fd;--vac-bg:rgba(139,92,246,.14);--vac-bd:rgba(139,92,246,.35);
-    --fes:#94a3b8;--fes-bg:#0f172a;--fes-bd:#1e293b;
-    --wb:#111827;--wd:#1f2937;
-    --fb:rgba(16,185,129,.08);--fd:rgba(16,185,129,.28);
-    --ab:rgba(245,158,11,.1);--ad:rgba(245,158,11,.35);
-    --rb:rgba(239,68,68,.09);--rd:rgba(239,68,68,.28);
-    --sh:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.22);
+    --wb:#1d1d1b;--wd:#2d2d2a;
+    --fb:rgba(16,185,129,.08);--fd:rgba(16,185,129,.25);
+    --ab:rgba(245,158,11,.1);--ad:rgba(245,158,11,.3);
+    --rb:rgba(244,63,94,.09);--rd:rgba(244,63,94,.28);
+    --sh:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.22);
+    --sh-drag:0 18px 42px rgba(0,0,0,.45);
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0b0f19;--card:#111827;--subtle:#1e293b;
-  --tx:#f8fafc;--tx2:#cbd5e1;--mu:#94a3b8;--bd:#1f2937;--bd2:#334155;
-  --ac:#6366f1;--ac-hov:#818cf8;--ac-fg:#ffffff;--acs:#1e1b4b;--ac-tx:#c7d2fe;
-  --pos:#34d399;--pos-bg:rgba(16,185,129,.12);--neg:#f87171;--neg-bg:rgba(239,68,68,.12);
+  --bg:#141413;
+  --bg-glass:rgba(20,20,19,.82);
+  --card:#1d1d1b;
+  --subtle:#262624;
+  --tx:#f5f5f4;
+  --tx2:#d6d3d1;
+  --mu:#9a968f;
+  --bd:#2d2d2a;
+  --bd2:#3f3f3a;
+  --ac:#f5f5f4;
+  --ac-hov:#e7e5e4;
+  --ac-fg:#141413;
+  --acs:#2c2c29;
+  --ac-tx:#f5f5f4;
+  --pos:#2dd4bf;--pos-bg:rgba(45,212,191,.12);
+  --neg:#fb7185;--neg-bg:rgba(251,113,133,.12);
   --vac:#c4b5fd;--vac-bg:rgba(139,92,246,.14);--vac-bd:rgba(139,92,246,.35);
-  --fes:#94a3b8;--fes-bg:#0f172a;--fes-bd:#1e293b;
-  --wb:#111827;--wd:#1f2937;
-  --fb:rgba(16,185,129,.08);--fd:rgba(16,185,129,.28);
-  --ab:rgba(245,158,11,.1);--ad:rgba(245,158,11,.35);
-  --rb:rgba(239,68,68,.09);--rd:rgba(239,68,68,.28);
-  --sh:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.22);
+  --wb:#1d1d1b;--wd:#2d2d2a;
+  --fb:rgba(16,185,129,.08);--fd:rgba(16,185,129,.25);
+  --ab:rgba(245,158,11,.1);--ad:rgba(245,158,11,.3);
+  --rb:rgba(244,63,94,.09);--rd:rgba(244,63,94,.28);
+  --sh:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.22);
+  --sh-drag:0 18px 42px rgba(0,0,0,.45);
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:78px}
 *{box-sizing:border-box}
 body{
   margin:0;
   background:var(--bg);
   color:var(--tx);
-  font:14px/1.45 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font:14px/1.48 "Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
-.wrap{max-width:1120px;margin:0 auto;padding:20px 18px 40px}
 
-header{
+/* Barra superior estilo macOS / Notion */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:var(--bg-glass);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--bd);
+}
+.topbar-in{
+  max-width:1180px;margin:0 auto;padding:12px 20px;
   display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
-  margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--bd);
 }
-.brand{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:11px}
 .brand-mark{
-  width:34px;height:34px;border-radius:10px;
+  width:32px;height:32px;border-radius:9px;
   background:var(--ac);color:var(--ac-fg);
-  display:grid;place-items:center;font-weight:700;font-size:16px;
-  box-shadow:var(--sh);
+  display:grid;place-items:center;font-weight:700;font-size:15px;
 }
-h1{font-size:18px;font-weight:700;letter-spacing:-.02em;margin:0}
-.h-sub{font-size:12px;color:var(--mu);margin:0}
-.h-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.badge{
+h1{font-size:16px;font-weight:700;letter-spacing:-.02em;margin:0}
+.h-sub{font-size:11.5px;color:var(--mu);margin:0}
+.h-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.pill{
   font-size:12px;font-weight:500;color:var(--tx2);
   background:var(--card);border:1px solid var(--bd);
-  border-radius:999px;padding:5px 12px;display:inline-flex;align-items:center;gap:6px;
+  border-radius:999px;padding:5px 11px;display:inline-flex;align-items:center;gap:6px;
 }
+.pill.active,button.active{background:var(--ac);color:var(--ac-fg);border-color:var(--ac)}
 
-.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}
-.card{
-  background:var(--card);border:1px solid var(--bd);border-radius:var(--r);
-  padding:18px;margin-bottom:16px;box-shadow:var(--sh);
-}
-.card h2{
-  font-size:11px;font-weight:700;margin:0 0 12px;
-  color:var(--mu);text-transform:uppercase;letter-spacing:.08em;
-}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 48px}
 
-.hero{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+/* Panel de personalización de widgets */
+.custom-bar{
+  background:var(--card);border:1px solid var(--bd2);border-radius:var(--r);
+  padding:14px 18px;margin-bottom:18px;box-shadow:var(--sh);
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
 }
-.hero-left{display:flex;flex-direction:column;gap:2px}
-.hero-clock{
-  font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.05;
-  font-variant-numeric:tabular-nums;color:var(--tx);
+.custom-bar[hidden]{display:none}
+.custom-chips{display:flex;flex-wrap:wrap;gap:6px}
+.w-chip{
+  font-size:12px;padding:5px 11px;border-radius:999px;
+  border:1px solid var(--bd);background:var(--subtle);color:var(--mu);
+  cursor:pointer;font-weight:500;
 }
-.hero-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#bt{
-  font-size:15px;font-weight:600;padding:12px 24px;border-radius:12px;
-  min-width:168px;letter-spacing:-.01em;
-}
+.w-chip.on{background:var(--card);border-color:var(--ac);color:var(--tx)}
 
-.w{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-.w .card{margin:0}
-.big{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
-.sm{font-size:12px;color:var(--mu)}
+/* Bento Grid reordenable */
+.bento{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:16px;
+  align-items:start;
+}
+.widget{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:var(--r);
+  padding:20px;
+  box-shadow:var(--sh);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+  position:relative;
+}
+.span-12{grid-column:span 12}
+.span-8{grid-column:span 8}
+.span-7{grid-column:span 7}
+.span-6{grid-column:span 6}
+.span-5{grid-column:span 5}
+.span-4{grid-column:span 4}
+@media(max-width:960px){
+  .span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}
+}
+.widget[hidden]{display:none}
 
+/* Modo edición / Drag & Drop */
+body.editing .widget{
+  border-style:dashed;border-color:var(--bd2);cursor:grab;
+}
+body.editing .widget:active{cursor:grabbing}
+.widget.dragging{opacity:.65;box-shadow:var(--sh-drag);transform:scale(.99);z-index:20}
+.widget.drag-over{border-color:var(--ac);border-style:solid;background:var(--subtle)}
+
+.w-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:14px;
+}
+.w-head h2{
+  font-size:11.5px;font-weight:600;margin:0;
+  color:var(--mu);text-transform:uppercase;letter-spacing:.06em;
+}
+.w-tools{display:none;align-items:center;gap:4px}
+body.editing .w-tools{display:flex}
+.w-tool{
+  padding:3px 7px;font-size:11.5px;border-radius:7px;
+  background:var(--subtle);border:1px solid var(--bd);color:var(--tx2);
+}
+.w-tool:hover{background:var(--bd)}
+.drag-grip{font-size:13px;color:var(--mu);padding:0 4px;user-select:none;cursor:grab}
+
+/* Controles */
 button,input,select,textarea{font:inherit;color:inherit}
 button{
   cursor:pointer;border:1px solid var(--bd);background:var(--card);
-  border-radius:var(--rs);padding:8px 13px;font-weight:500;
+  border-radius:var(--rs);padding:7px 13px;font-weight:500;
   transition:background .15s,border-color .15s,transform .05s;
 }
 button:hover{background:var(--subtle);border-color:var(--bd2)}
@@ -146,20 +228,31 @@ input:focus,select:focus,textarea:focus{
 }
 textarea{width:100%;resize:vertical}
 
-.bar{height:8px;background:var(--subtle);border-radius:999px;overflow:hidden;margin-top:14px}
-.bar i{display:block;height:100%;background:var(--pos);border-radius:999px;transition:width .3s ease}
+/* Hero de jornada */
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.hero-clock{
+  font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1;
+  font-variant-numeric:tabular-nums;color:var(--tx);
+}
+.hero-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#bt{font-size:14.5px;font-weight:600;padding:12px 26px;border-radius:999px;min-width:170px}
+
+.big{font-size:32px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.sm{font-size:12px;color:var(--mu)}
+.bar{height:7px;background:var(--subtle);border-radius:999px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--pos);border-radius:999px;transition:width .35s ease}
 .bar.full i{background:#d97706}
 .bar.over i{background:var(--neg)}
 
+/* Calendario */
 .nav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-.nav h2{flex:1;text-align:center;margin:0;font-size:16px;font-weight:700;color:var(--tx);text-transform:none;letter-spacing:-.01em}
+.nav h2{flex:1;text-align:center;margin:0;font-size:15.5px;font-weight:600;color:var(--tx);letter-spacing:-.01em}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .dow{text-align:center;font-size:11px;font-weight:600;color:var(--mu);padding:4px 0;text-transform:uppercase;letter-spacing:.05em}
 .day{
-  min-height:76px;padding:7px;border-radius:11px;text-align:left;
+  min-height:76px;padding:8px;border-radius:12px;text-align:left;
   display:flex;flex-direction:column;gap:2px;
   background:var(--bg);border:1px solid var(--bd);overflow:hidden;
-  transition:border-color .15s,background .15s;
 }
 .day.o{visibility:hidden;border:none;background:none}
 .day.wk{background:var(--wb);border-color:var(--wd)}
@@ -174,21 +267,22 @@ textarea{width:100%;resize:vertical}
 .day.fes .t{color:var(--neg)}
 .day.vac .t{color:var(--vac)}
 .h{font-size:11.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
-.b{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;border-radius:999px;padding:0 6px;align-self:flex-start;margin-top:auto}
+.b{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;border-radius:999px;padding:0 6px;align-self:flex-start;margin-top:auto}
 .b.pos{background:var(--pos-bg);color:var(--pos)}
 .b.neg{background:var(--neg-bg);color:var(--neg)}
 .pos{color:var(--pos)}.neg{color:var(--neg)}.zero{color:var(--mu)}
+
 @media(max-width:560px){
-  .wrap{padding:12px 10px 32px}
-  .day{min-height:58px;padding:4px;border-radius:9px}
+  .wrap{padding:12px 12px 36px}
+  .topbar-in{padding:10px 12px}
+  .day{min-height:58px;padding:5px;border-radius:10px}
   .h,.b,.t{font-size:10px}
-  .hero-clock{font-size:32px}
-  .w{grid-template-columns:1fr}
+  .hero-clock{font-size:34px}
 }
 
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .row label{font-size:12.5px;font-weight:500;color:var(--mu)}
-#tm{width:128px;text-align:center;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+#tm{width:126px;text-align:center;font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums}
 .chip{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--subtle);color:var(--tx2)}
 .chip.vac{background:var(--vac-bg);color:var(--vac)}
 .inc-chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--acs);color:var(--ac-tx);margin-left:6px}
@@ -197,23 +291,23 @@ textarea{width:100%;resize:vertical}
 
 ul{list-style:none;margin:0 0 10px;padding:0}
 li{
-  display:flex;align-items:center;gap:10px;padding:9px 11px;
+  display:flex;align-items:center;gap:10px;padding:9px 12px;
   border:1px solid var(--bd);background:var(--bg);
   border-radius:var(--rs);margin-bottom:7px;
 }
-li b{font-size:15px;font-variant-numeric:tabular-nums}
+li b{font-size:14.5px;font-variant-numeric:tabular-nums}
 li span{flex:1;color:var(--mu);font-size:12.5px}
 li input[type=time]{width:118px}
 li button{padding:4px 9px;font-size:12.5px}
 li button.del{color:var(--neg);padding:4px 7px;display:flex;border-color:transparent;background:transparent}
 li button.del:hover{background:var(--neg-bg)}
 .sum{display:flex;justify-content:space-between;gap:10px;text-align:center}
-.sum div{flex:1;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px}
-.sum.tt{flex-wrap:wrap}.sum.tt>div{min-width:120px}
+.sum div{flex:1;background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px 10px}
+.sum.tt{flex-wrap:wrap}.sum.tt>div{min-width:110px}
 .wr{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.wr>span{width:64px;font-variant-numeric:tabular-nums}
-.wr b{width:68px;text-align:right;font-variant-numeric:tabular-nums}
-.wb{flex:1;height:10px;background:var(--subtle);border-radius:999px;overflow:hidden}
+.wr>span{width:62px;font-variant-numeric:tabular-nums}
+.wr b{width:66px;text-align:right;font-variant-numeric:tabular-nums}
+.wb{flex:1;height:8px;background:var(--subtle);border-radius:999px;overflow:hidden}
 .wb i{display:block;height:100%;border-radius:999px}
 .wb i.pos{background:var(--pos)}.wb i.neg{background:var(--neg)}
 
@@ -221,137 +315,269 @@ li button.del:hover{background:var(--neg-bg)}
   position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));
   transform:translateX(-50%);background:var(--tx);color:var(--bg);
   padding:9px 16px;border-radius:999px;font-size:13px;font-weight:500;
-  opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:var(--sh);z-index:50;
+  opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:var(--sh);z-index:60;
 }
 .toast.on{opacity:1}
 #ud{pointer-events:none;display:flex;gap:10px;align-items:center;bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 #ud.on{pointer-events:auto}#ud button{padding:3px 10px;background:transparent;color:inherit;border-color:currentColor}
-.auth-box{max-width:420px;margin:56px auto;padding:26px}
+.auth-box{max-width:420px;margin:64px auto;padding:28px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh)}
 .auth-box input{width:100%}
 .auth-err{color:var(--neg);font-size:13px;margin:8px 0 0;min-height:18px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">⏱</div>
+      <div>
+        <h1>Control Horario</h1>
+        <p class="h-sub">Espacio personal</p>
+      </div>
+    </div>
+    <div class="h-actions">
+      <span class="pill" id="st">Cargando…</span>
+      <label class="pill" style="cursor:pointer"><input type="checkbox" id="gpsToggle" checked style="margin:0"> 📍 GPS</label>
+      <button id="editBtn" title="Reordenar u ocultar widgets">Personalizar</button>
+      <button id="logout" hidden>Salir</button>
+      <button id="th" title="Cambiar modo claro u oscuro" aria-label="Cambiar modo claro u oscuro">🌓</button>
+    </div>
+  </div>
+</div>
+
 <div class="wrap">
-<header>
-  <div class="brand">
-    <div class="brand-mark" aria-hidden="true">⏱</div>
-    <div>
-      <h1>Control Horario</h1>
-      <p class="h-sub">Marcajes, incidencias y saldo</p>
+  <section class="auth-box" id="authCard" hidden>
+    <h2 style="font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px">Acceso con cuenta</h2>
+    <p class="sm" style="margin:0 0 16px">Inicia sesión con tu correo y contraseña de Firebase para sincronizar tus marcajes.</p>
+    <form id="authForm">
+      <div class="row"><label for="email">Correo electrónico</label><input type="email" id="email" required autocomplete="email" placeholder="nombre@ejemplo.com"></div>
+      <div class="row"><label for="pass">Contraseña</label><input type="password" id="pass" required autocomplete="current-password" minlength="6" placeholder="••••••••"></div>
+      <div class="row" style="margin:14px 0 0">
+        <button type="submit" class="p" id="loginBtn">Entrar</button>
+        <button type="button" id="regBtn">Crear cuenta</button>
+        <button type="button" id="localBtn">Modo local</button>
+      </div>
+      <p class="auth-err" id="authErr" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="appRoot" hidden>
+    <div class="custom-bar" id="customBar" hidden>
+      <div>
+        <div style="font-weight:600;font-size:13px">Personalizar tablero</div>
+        <div class="sm">Arrastra los bloques (⋮⋮) o usa ↑ ↓ para ordenarlos. Pulsa un chip para ocultar/mostrar:</div>
+      </div>
+      <div class="custom-chips" id="customChips"></div>
+      <div style="display:flex;gap:8px">
+        <button id="resetLayout">Restaurar</button>
+        <button class="p" id="doneEdit">Listo</button>
+      </div>
     </div>
+
+    <div class="bento" id="bento">
+      <!-- Widget: Jornada de hoy -->
+      <section class="widget span-12" data-wid="hero" data-title="Jornada de hoy" draggable="false">
+        <div class="w-head">
+          <h2>Jornada de hoy</h2>
+          <div class="w-tools">
+            <span class="drag-grip" title="Arrastrar">⋮⋮</span>
+            <button class="w-tool" data-mv="-1" title="Subir">↑</button>
+            <button class="w-tool" data-mv="1" title="Bajar">↓</button>
+            <button class="w-tool" data-hide="hero" title="Ocultar">✕</button>
+          </div>
+        </div>
+        <div class="hero">
+          <span id="clk" class="hero-clock" aria-label="Hora actual">--:--</span>
+          <div class="hero-controls">
+            <select id="incSel" aria-label="Código de incidencia">
+              <option value="">Normal (Entrada/Salida)</option>
+              <option value="002">002 - Salida Trabajo</option>
+            </select>
+            <button class="p" id="bt">Marcar entrada</button>
+          </div>
+        </div>
+        <div class="bar" id="hbar"><i style="width:0"></i></div>
+        <p class="sm" id="hn" style="margin:10px 0 0"></p>
+      </section>
+
+      <!-- Widget: Saldo semanal -->
+      <section class="widget span-6" data-wid="kpi_week" data-title="Saldo semanal" draggable="false">
+        <div class="w-head">
+          <h2>Saldo semanal</h2>
+          <div class="w-tools">
+            <span class="drag-grip" title="Arrastrar">⋮⋮</span>
+            <button class="w-tool" data-mv="-1">↑</button>
+            <button class="w-tool" data-mv="1">↓</button>
+            <button class="w-tool" data-hide="kpi_week">✕</button>
+          </div>
+        </div>
+        <div class="big" id="wb"></div>
+        <div class="sm" id="wd" style="margin-top:6px"></div>
+      </section>
+
+      <!-- Widget: Saldo mensual -->
+      <section class="widget span-6" data-wid="kpi_month" data-title="Saldo mensual" draggable="false">
+        <div class="w-head">
+          <h2>Saldo mensual</h2>
+          <div class="w-tools">
+            <span class="drag-grip" title="Arrastrar">⋮⋮</span>
+            <button class="w-tool" data-mv="-1">↑</button>
+            <button class="w-tool" data-mv="1">↓</button>
+            <button class="w-tool" data-hide="kpi_month">✕</button>
+          </div>
+        </div>
+        <div class="big" id="mb"></div>
+        <div class="sm" id="md" style="margin-top:6px"></div>
+      </section>
+
+      <!-- Widget: Teletrabajo -->
+      <section class="widget span-12" data-wid="teletrabajo" data-title="Teletrabajo" draggable="false">
+        <div class="w-head">
+          <h2 id="tth2">Teletrabajo</h2>
+          <div class="w-tools">
+            <span class="drag-grip" title="Arrastrar">⋮⋮</span>
+            <button class="w-tool" data-mv="-1">↑</button>
+            <button class="w-tool" data-mv="1">↓</button>
+            <button class="w-tool" data-hide="teletrabajo">✕</button>
+          </div>
+        </div>
+        <div id="tt"></div>
+      </section>
+
+      <!-- Widget: Día seleccionado -->
+      <section class="widget span-7" data-wid="day" data-title="Marcajes del día" draggable="false">
+        <div class="w-head">
+          <h2 id="dt">Día</h2>
+          <div class="w-tools">
+            <span class="drag-grip" title="Arrastrar">⋮⋮</span>
+            <button class="w-tool" data-mv="-1">↑</button>
+            <button class="w-tool" data-mv="1">↓</button>
+            <button class="w-tool" data-hide="day">✕</button>
+          </div>
+        </div>
+        <div class="row"><label for="dp">Fecha</label><input type="date" id="dp"><span id="chip"></span></div>
+        <div class="row">
+          <input type="time" id="tm" step="60" aria-label="Hora HH:MM">
+          <select id="incAdd" aria-label="Incidencia del marcaje">
+            <option value="">Normal</option>
+            <option value="002">002 - Salida Trabajo</option>
+          </select>
+          <button class="p" id="add">Añadir</button>
+          <button id="now">Ahora</button>
+        </div>
+        <div class="row" style="margin-top:-2px"><label><input type="checkbox" id="tele"> 🏠 Teletrabajo este día</label><span class="sm" id="tth"></span></div>
+        <h2 style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px">Marcajes del día</h2>
+        <ul id="ml"></ul>
+        <h2 style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px">Nota del día</h2>
+        <textarea id="nota" rows="2" maxlength="300" placeholder="Ej.: cita médica, visita al cliente…" aria-label="Nota del día"></textarea>
+      </section>
+
+      <!-- Widget: Resumen del día -->
+      <section class="widget span-5" data-wid="day_sum" data-title="Resumen del día" draggable="false">
+        <div class="w-head">
+          <h2>Resumen del día</h2>
+          <div class="w-tools">
+            <span class="drag-grip" title="Arrastrar">⋮⋮</span>
+            <button class="w-tool" data-mv="-1">↑</button>
+            <button class="w-tool" data-mv="1">↓</button>
+            <button class="w-tool" data-hide="day_sum">✕</button>
+          </div>
+        </div>
+        <div class="sum" id="sum"></div>
+        <p class="sm" id="note" style="margin:10px 0 0"></p>
+      </section>
+
+      <!-- Widget: Vacaciones -->
+      <section class="widget span-5" data-wid="vacaciones" data-title="Vacaciones" draggable="false">
+        <div class="w-head">
+          <h2>Vacaciones</h2>
+          <div class="w-tools">
+            <span class="drag-grip" title="Arrastrar">⋮⋮</span>
+            <button class="w-tool" data-mv="-1">↑</button>
+            <button class="w-tool" data-mv="1">↓</button>
+            <button class="w-tool" data-hide="vacaciones">✕</button>
+          </div>
+        </div>
+        <div class="row"><label><input type="radio" name="vm" value="1" checked> Un solo día</label><label><input type="radio" name="vm" value="2"> Periodo</label></div>
+        <div class="row"><label for="vf" id="vl">Día</label><input type="date" id="vf"><span id="hw" hidden><label for="hs">Hasta</label> <input type="date" id="hs"></span></div>
+        <div class="row" style="margin-bottom:8px"><button class="v" id="vac">Marcar vacaciones</button><button id="unv">Quitar</button></div>
+        <p class="sm" style="margin:0">Los fines de semana y festivos se omiten automáticamente.</p>
+      </section>
+
+      <!-- Widget: Días pendientes -->
+      <section class="widget span-5" data-wid="pendientes" data-title="Días pendientes" draggable="false">
+        <div class="w-head">
+          <h2>Días pendientes</h2>
+          <div class="w-tools">
+            <span class="drag-grip" title="Arrastrar">⋮⋮</span>
+            <button class="w-tool" data-mv="-1">↑</button>
+            <button class="w-tool" data-mv="1">↓</button>
+            <button class="w-tool" data-hide="pendientes">✕</button>
+          </div>
+        </div>
+        <p class="sm" id="pdn" style="margin:0 0 10px"></p>
+        <ul id="pd" style="margin:0"></ul>
+      </section>
+
+      <!-- Widget: Calendario -->
+      <section class="widget span-12" data-wid="calendar" data-title="Calendario" draggable="false">
+        <div class="w-head">
+          <h2>Calendario mensual</h2>
+          <div class="w-tools">
+            <span class="drag-grip" title="Arrastrar">⋮⋮</span>
+            <button class="w-tool" data-mv="-1">↑</button>
+            <button class="w-tool" data-mv="1">↓</button>
+            <button class="w-tool" data-hide="calendar">✕</button>
+          </div>
+        </div>
+        <div class="nav">
+          <button id="pm" aria-label="Mes anterior">‹</button>
+          <h2 id="mt"></h2>
+          <button id="nm" aria-label="Mes siguiente">›</button>
+          <button id="td">Hoy</button>
+        </div>
+        <div class="cal" id="cal"></div>
+        <p class="sm" style="margin:12px 0 0">Pulsa un día para seleccionarlo. Los días laborables pasados sin marcajes restan saldo; hoy cuenta en cuanto tenga marcajes y los futuros no suman. El cómputo arranca como mínimo a las 07:30.</p>
+        <p class="sm" style="margin:6px 0 0">⬜ L–J (9 h) · 🟩 Viernes (6 h) · 🟨 Víspera Festivo (6 h) · 🟥 Festivo (FES) · 🟪 Vacaciones (VAC)</p>
+        <div class="row" style="margin:12px 0 0">
+          <button id="exp">⬇️ Exportar CSV</button>
+          <button id="exppdf">📄 Exportar PDF</button>
+        </div>
+      </section>
+
+      <!-- Widget: Acumulado por meses -->
+      <section class="widget span-6" data-wid="acumulado" data-title="Saldo acumulado" draggable="false">
+        <div class="w-head">
+          <h2>Saldo acumulado por meses</h2>
+          <div class="w-tools">
+            <span class="drag-grip" title="Arrastrar">⋮⋮</span>
+            <button class="w-tool" data-mv="-1">↑</button>
+            <button class="w-tool" data-mv="1">↓</button>
+            <button class="w-tool" data-hide="acumulado">✕</button>
+          </div>
+        </div>
+        <div id="acc"></div>
+      </section>
+
+      <!-- Widget: Saldo por semanas -->
+      <section class="widget span-6" data-wid="semanas" data-title="Saldo por semanas" draggable="false">
+        <div class="w-head">
+          <h2 id="wkh">Saldo por semanas</h2>
+          <div class="w-tools">
+            <span class="drag-grip" title="Arrastrar">⋮⋮</span>
+            <button class="w-tool" data-mv="-1">↑</button>
+            <button class="w-tool" data-mv="1">↓</button>
+            <button class="w-tool" data-hide="semanas">✕</button>
+          </div>
+        </div>
+        <div id="wkc"></div>
+      </section>
+    </div>
+
+    <p class="sm" style="text-align:center;margin-top:24px">v23 · Control Horario · Bento</p>
   </div>
-  <div class="h-actions">
-    <span class="badge" id="st">Cargando…</span>
-    <label class="badge" style="cursor:pointer"><input type="checkbox" id="gpsToggle" checked style="vertical-align:middle;margin:0"> 📍 GPS</label>
-    <button id="logout" hidden>Salir</button>
-    <button id="th" title="Cambiar modo claro u oscuro" aria-label="Cambiar modo claro u oscuro">🌓</button>
-  </div>
-</header>
-
-<section class="card auth-box" id="authCard" hidden>
-  <h2>Acceso con cuenta</h2>
-  <p class="sm" style="margin:0 0 16px">Inicia sesión con tu correo y contraseña de Firebase para sincronizar tus marcajes.</p>
-  <form id="authForm">
-    <div class="row"><label for="email">Correo electrónico</label><input type="email" id="email" required autocomplete="email" placeholder="nombre@ejemplo.com"></div>
-    <div class="row"><label for="pass">Contraseña</label><input type="password" id="pass" required autocomplete="current-password" minlength="6" placeholder="••••••••"></div>
-    <div class="row" style="margin:14px 0 0">
-      <button type="submit" class="p" id="loginBtn">Entrar</button>
-      <button type="button" id="regBtn">Crear cuenta</button>
-      <button type="button" id="localBtn">Modo local</button>
-    </div>
-    <p class="auth-err" id="authErr" role="alert"></p>
-  </form>
-</section>
-
-<div id="appRoot" hidden>
-<div class="card">
-  <div class="hero">
-    <div class="hero-left">
-      <h2 style="margin:0">Jornada de hoy</h2>
-      <span id="clk" class="hero-clock" aria-label="Hora actual">--:--</span>
-    </div>
-    <div class="hero-controls">
-      <select id="incSel" aria-label="Código de incidencia">
-        <option value="">Normal (Entrada/Salida)</option>
-        <option value="002">002 - Salida Trabajo</option>
-      </select>
-      <button class="p" id="bt">Marcar entrada</button>
-    </div>
-  </div>
-  <div class="bar" id="hbar"><i style="width:0"></i></div>
-  <p class="sm" id="hn" style="margin:10px 0 0"></p>
-</div>
-
-<div class="w">
-  <div class="card"><h2>Saldo semanal</h2><div class="big" id="wb"></div><div class="sm" id="wd" style="margin-top:4px"></div></div>
-  <div class="card"><h2>Saldo mensual</h2><div class="big" id="mb"></div><div class="sm" id="md" style="margin-top:4px"></div></div>
-</div>
-
-<div class="card" id="ttc"><h2 id="tth2">Teletrabajo</h2><div id="tt"></div></div>
-
-<div class="grid">
-  <div class="card">
-    <h2 id="dt">Día</h2>
-    <div class="row"><label for="dp">Fecha</label><input type="date" id="dp"><span id="chip"></span></div>
-    <div class="row">
-      <input type="time" id="tm" step="60" aria-label="Hora HH:MM">
-      <select id="incAdd" aria-label="Incidencia del marcaje">
-        <option value="">Normal</option>
-        <option value="002">002 - Salida Trabajo</option>
-      </select>
-      <button class="p" id="add">Añadir</button>
-      <button id="now">Ahora</button>
-    </div>
-    <div class="row" style="margin-top:-2px"><label><input type="checkbox" id="tele"> 🏠 Teletrabajo este día</label><span class="sm" id="tth"></span></div>
-    <h2 style="margin-top:18px">Marcajes del día</h2>
-    <ul id="ml"></ul>
-    <h2 style="margin-top:18px">Nota del día</h2>
-    <textarea id="nota" rows="2" maxlength="300" placeholder="Ej.: cita médica, visita al cliente…" aria-label="Nota del día"></textarea>
-  </div>
-
-  <div>
-    <div class="card">
-      <h2>Resumen del día</h2>
-      <div class="sum" id="sum"></div>
-      <p class="sm" id="note" style="margin:10px 0 0"></p>
-    </div>
-    <div class="card">
-      <h2>Vacaciones</h2>
-      <div class="row"><label><input type="radio" name="vm" value="1" checked> Un solo día</label><label><input type="radio" name="vm" value="2"> Periodo</label></div>
-      <div class="row"><label for="vf" id="vl">Día</label><input type="date" id="vf"><span id="hw" hidden><label for="hs">Hasta</label> <input type="date" id="hs"></span></div>
-      <div class="row" style="margin-bottom:8px"><button class="v" id="vac">Marcar vacaciones</button><button id="unv">Quitar</button></div>
-      <p class="sm" style="margin:0">Los fines de semana y festivos se omiten automáticamente.</p>
-    </div>
-    <div class="card">
-      <h2>Días pendientes</h2>
-      <p class="sm" id="pdn" style="margin:0 0 10px"></p>
-      <ul id="pd" style="margin:0"></ul>
-    </div>
-  </div>
-</div>
-
-<div class="card">
-  <div class="nav">
-    <button id="pm" aria-label="Mes anterior">‹</button>
-    <h2 id="mt"></h2>
-    <button id="nm" aria-label="Mes siguiente">›</button>
-    <button id="td">Hoy</button>
-  </div>
-  <div class="cal" id="cal"></div>
-  <p class="sm" style="margin:12px 0 0">Pulsa un día para seleccionarlo. Los días laborables pasados sin marcajes restan saldo; hoy cuenta en cuanto tenga marcajes y los futuros no suman. El cómputo arranca como mínimo a las 07:30.</p>
-  <p class="sm" style="margin:6px 0 0">⬜ L–J (9 h) · 🟩 Viernes (6 h) · 🟨 Víspera Festivo (6 h) · 🟥 Festivo (FES) · 🟪 Vacaciones (VAC)</p>
-  <div class="row" style="margin:12px 0 0">
-    <button id="exp">⬇️ Exportar CSV</button>
-    <button id="exppdf">📄 Exportar PDF</button>
-  </div>
-</div>
-
-<div class="card"><h2>Saldo acumulado por meses</h2><div id="acc"></div></div>
-<div class="card"><h2 id="wkh">Saldo por semanas</h2><div id="wkc"></div></div>
-<p class="sm" style="text-align:center;margin-top:8px">v22 · Control Horario · Firebase</p>
-</div>
 </div>
 
 <div class="toast" id="ud"><span>Marcaje borrado</span><button id="udb">Deshacer</button></div>
@@ -387,6 +613,118 @@ const sg=m=>m>0?"+"+fm(m):m<0?"−"+fm(m):"0:00";
 const cl=m=>m>0?"pos":m<0?"neg":"zero";
 const today=()=>ymd(new Date());
 
+/* ======= Layout personalizable (Drag & Drop + ocultar/mostrar) ======= */
+const DEFAULT_ORDER=["hero","kpi_week","kpi_month","teletrabajo","day","day_sum","vacaciones","pendientes","calendar","acumulado","semanas"];
+const LAYOUT_KEY="marcajes_layout_v23";
+let layout={order:[...DEFAULT_ORDER],hidden:[]};
+let editing=false,dragEl=null;
+
+function loadLayout(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(LAYOUT_KEY)||"null");
+    if(raw&&Array.isArray(raw.order)){
+      const valid=raw.order.filter(id=>DEFAULT_ORDER.includes(id));
+      DEFAULT_ORDER.forEach(id=>{if(!valid.includes(id))valid.push(id)});
+      layout={order:valid,hidden:Array.isArray(raw.hidden)?raw.hidden.filter(id=>DEFAULT_ORDER.includes(id)):[]};
+    }
+  }catch(e){}
+}
+function saveLayout(){
+  try{localStorage.setItem(LAYOUT_KEY,JSON.stringify(layout))}catch(e){}
+}
+function applyLayout(){
+  const bento=$("bento");
+  layout.order.forEach(id=>{
+    const el=bento.querySelector(`[data-wid="${id}"]`);
+    if(el){
+      el.hidden=layout.hidden.includes(id);
+      bento.appendChild(el);
+    }
+  });
+  const chips=$("customChips");
+  chips.innerHTML=layout.order.map(id=>{
+    const el=bento.querySelector(`[data-wid="${id}"]`);
+    const title=el?el.dataset.title:id;
+    const on=!layout.hidden.includes(id);
+    return `<button type="button" class="w-chip ${on?"on":""}" data-toggle="${id}">${on?"✓ ":""}${title}</button>`;
+  }).join("");
+}
+function setEditing(on){
+  editing=on;
+  document.body.classList.toggle("editing",on);
+  $("customBar").hidden=!on;
+  $("editBtn").classList.toggle("active",on);
+  $("editBtn").textContent=on?"Listo":"Personalizar";
+  $("bento").querySelectorAll(".widget").forEach(w=>{w.draggable=on});
+}
+$("editBtn").onclick=()=>setEditing(!editing);
+$("doneEdit").onclick=()=>setEditing(false);
+$("resetLayout").onclick=()=>{
+  layout={order:[...DEFAULT_ORDER],hidden:[]};
+  saveLayout();applyLayout();toast("Orden restaurado");
+};
+$("customChips").onclick=e=>{
+  const b=e.target.closest("[data-toggle]");if(!b)return;
+  const id=b.dataset.toggle;
+  if(layout.hidden.includes(id))layout.hidden=layout.hidden.filter(x=>x!==id);
+  else layout.hidden.push(id);
+  saveLayout();applyLayout();
+};
+$("bento").addEventListener("click",e=>{
+  const hide=e.target.closest("[data-hide]");
+  if(hide){
+    const id=hide.dataset.hide;
+    if(!layout.hidden.includes(id))layout.hidden.push(id);
+    saveLayout();applyLayout();return;
+  }
+  const mv=e.target.closest("[data-mv]");
+  if(mv){
+    const w=mv.closest(".widget"),id=w.dataset.wid,dir=+mv.dataset.mv;
+    const i=layout.order.indexOf(id),j=i+dir;
+    if(j>=0&&j<layout.order.length){
+      [layout.order[i],layout.order[j]]=[layout.order[j],layout.order[i]];
+      saveLayout();applyLayout();
+    }
+  }
+});
+$("bento").addEventListener("dragstart",e=>{
+  if(!editing)return;
+  const w=e.target.closest(".widget");if(!w)return;
+  dragEl=w;w.classList.add("dragging");
+  e.dataTransfer.effectAllowed="move";
+  e.dataTransfer.setData("text/plain",w.dataset.wid);
+});
+$("bento").addEventListener("dragend",()=>{
+  if(dragEl)dragEl.classList.remove("dragging");
+  dragEl=null;
+  $("bento").querySelectorAll(".drag-over").forEach(el=>el.classList.remove("drag-over"));
+});
+$("bento").addEventListener("dragover",e=>{
+  if(!editing||!dragEl)return;
+  const target=e.target.closest(".widget");
+  if(!target||target===dragEl)return;
+  e.preventDefault();
+  $("bento").querySelectorAll(".drag-over").forEach(el=>el.classList.remove("drag-over"));
+  target.classList.add("drag-over");
+});
+$("bento").addEventListener("drop",e=>{
+  if(!editing||!dragEl)return;
+  const target=e.target.closest(".widget");
+  if(!target||target===dragEl)return;
+  e.preventDefault();
+  target.classList.remove("drag-over");
+  const from=layout.order.indexOf(dragEl.dataset.wid);
+  const to=layout.order.indexOf(target.dataset.wid);
+  if(from>-1&&to>-1){
+    const [moved]=layout.order.splice(from,1);
+    layout.order.splice(to,0,moved);
+    saveLayout();applyLayout();
+  }
+});
+loadLayout();
+applyLayout();
+
+/* ======= Lógica de marcajes, Firebase y reglas ======= */
 let S={},TT={},NT={},sel=today(),vw=new Date(),mode="local",uid=null,unsub=null;
 let dirty={},tdirty={},ndirty={},editK=-1,editV="",delK=-1,lastDel=null,udt=0;
 vw.setDate(1);
@@ -413,56 +751,35 @@ function loadLocal(){
   try{TT=JSON.parse(localStorage.getItem(storageKey("marcajes_tt"))||"{}")}catch(e){TT={}}
   try{NT=JSON.parse(localStorage.getItem(storageKey("marcajes_nt"))||"{}")}catch(e){NT={}}
 }
-
 function getLocation(){
   return new Promise(resolve=>{
     if(!$("gpsToggle").checked||!("geolocation" in navigator))return resolve(null);
     navigator.geolocation.getCurrentPosition(
-      pos=>resolve({
-        lat:Number(pos.coords.latitude.toFixed(6)),
-        lon:Number(pos.coords.longitude.toFixed(6)),
-        acc:Math.round(pos.coords.accuracy||0)
-      }),
+      pos=>resolve({lat:Number(pos.coords.latitude.toFixed(6)),lon:Number(pos.coords.longitude.toFixed(6)),acc:Math.round(pos.coords.accuracy||0)}),
       ()=>resolve(null),
       {enableHighAccuracy:true,timeout:7000,maximumAge:60000}
     );
   });
 }
-
 function getIncMap(r){
   const inc=Object.assign({},r&&r.inc);
-  if(r&&r.locs){
-    Object.keys(r.locs).forEach(k=>{
-      const v=r.locs[k];
-      if(typeof v==="string"&&!inc[k]&&INC_LABELS[v])inc[k]=v;
-    });
-  }
+  if(r&&r.locs)Object.keys(r.locs).forEach(k=>{const v=r.locs[k];if(typeof v==="string"&&!inc[k]&&INC_LABELS[v])inc[k]=v});
   return inc;
 }
 function getLocMap(r){
   const locs={};
-  if(r&&r.locs){
-    Object.keys(r.locs).forEach(k=>{
-      const v=r.locs[k];
-      if(v&&typeof v==="object"&&typeof v.lat==="number"&&typeof v.lon==="number")locs[k]=v;
-    });
-  }
+  if(r&&r.locs)Object.keys(r.locs).forEach(k=>{const v=r.locs[k];if(v&&typeof v==="object"&&typeof v.lat==="number"&&typeof v.lon==="number")locs[k]=v});
   return locs;
 }
 function openIncCode(r){
-  const mk=(r&&r.marks)||[],inc=getIncMap(r);
-  const counts={};
+  const mk=(r&&r.marks)||[],inc=getIncMap(r),counts={};
   mk.forEach(t=>{const c=inc[t];if(c)counts[c]=(counts[c]||0)+1});
   return Object.keys(counts).find(c=>counts[c]%2===1)||"";
 }
-
 function info(ds){
  const d=par(ds),wd=d.getDay(),r=S[ds]||{},mk=r.marks||[],inc=getIncMap(r),locs=getLocMap(r);
  let w=0;const m=mk.map(mn);
- for(let i=0;i+1<m.length;i+=2){
-  const s=Math.max(m[i],START_MIN),e=Math.max(m[i+1],START_MIN);
-  if(e>s)w+=e-s;
- }
+ for(let i=0;i+1<m.length;i+=2){const s=Math.max(m[i],START_MIN),e=Math.max(m[i+1],START_MIN);if(e>s)w+=e-s}
  let live=false;
  if(m.length%2&&ds===today()){
   const n=new Date(),nm=n.getHours()*60+n.getMinutes();
@@ -517,10 +834,10 @@ function render(){
   const tag=code?`<span class="inc-chip">${INC_LABELS[code]||code}</span>`:"";
   const loc=i.locs[t];
   const locLink=loc?`<a class="loc-link" href="https://maps.google.com/?q=${loc.lat},${loc.lon}" target="_blank" rel="noopener" title="Precisión ${loc.acc||0} m">📍 Mapa</a>`:"";
-  return k===editK?`<li><input type="time" id="ei" value="${editV}" step="60" aria-label="Nueva hora"><span>${k%2?"Salida":"Entrada"}${tag}</span><button class="p" data-ok="1" title="Guardar" aria-label="Guardar cambio">✓</button><button data-no="1" title="Cancelar" aria-label="Cancelar">↩</button></li>`:`<li><b>${t}</b><span>${k%2?"Salida":"Entrada"}${tag}${locLink}</span><button data-ed="${k}" title="Editar hora" aria-label="Editar marcaje ${t}">✏️</button><button class="del" data-k="${k}" title="Eliminar marcaje" aria-label="Borrar marcaje ${t}">${delK===k?"¿Borrar?":""}<svg style="${delK===k?'display:none':''}" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="6" y1="6" x2="14" y2="14" stroke="currentColor" stroke-width="1.8"/><line x1="14" y1="6" x2="6" y2="14" stroke="currentColor" stroke-width="1.8"/></svg></button></li>`;
+  return k===editK?`<li><input type="time" id="ei" value="${editV}" step="60" aria-label="Nueva hora"><span>${k%2?"Salida":"Entrada"}${tag}</span><button class="p" data-ok="1" title="Guardar">✓</button><button data-no="1" title="Cancelar">↩</button></li>`:`<li><b>${t}</b><span>${k%2?"Salida":"Entrada"}${tag}${locLink}</span><button data-ed="${k}" title="Editar hora">✏️</button><button class="del" data-k="${k}" title="Eliminar marcaje">${delK===k?"¿Borrar?":""}<svg style="${delK===k?'display:none':''}" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="6" y1="6" x2="14" y2="14" stroke="currentColor" stroke-width="1.8"/><line x1="14" y1="6" x2="6" y2="14" stroke="currentColor" stroke-width="1.8"/></svg></button></li>`;
  }).join(""):`<li><span>Sin marcajes registrados este día.</span></li>`;
  const bal=i.type==="work"?i.w-i.theo:0;
- $("sum").innerHTML=`<div><div class="sm">Realizadas</div><b>${fm(i.w)}</b></div><div><div class="sm">Teóricas</div><b>${fm(i.theo)}</b></div><div><div class="sm">Saldo</div><b class="${cl(bal)}">${sg(bal)}</b></div>`;
+ $("sum").innerHTML=`<div><div class="sm">Realizadas</div><b style="font-size:16px">${fm(i.w)}</b></div><div><div class="sm">Teóricas</div><b style="font-size:16px">${fm(i.theo)}</b></div><div><div class="sm">Saldo</div><b style="font-size:16px" class="${cl(bal)}">${sg(bal)}</b></div>`;
  $("note").textContent=i.live?"Número impar de marcajes: se cuenta desde las 07:30 hasta la hora actual.":(sel===td&&i.type==="work"&&i.mk.length?"Hoy cuenta con lo marcado hasta ahora (desde las 07:30): el saldo es provisional.":"");
  acc();ttw();hoy();pendDias();wk();notaSync();
 }
@@ -528,7 +845,7 @@ function ttw(){
  const max=6,y=vw.getFullYear(),mo=vw.getMonth(),days=[];
  Object.keys(TT).sort().forEach(ds=>{const d=par(ds);if(d.getFullYear()===y&&d.getMonth()===mo&&info(ds).type==="work")days.push(d.getDate())});
  const n=days.length,rest=max-n,over=n>max,full=n===max;
- const msg=over?"Has superado el máximo permitido en "+(n-max)+(n-max===1?" día":" días")+". Puedes seguir marcando.":full?"Has alcanzado el máximo de "+max+" días este mes.":(rest===1?"⚠️ ":"")+"Te quedan "+rest+(rest===1?" día":" días")+" de teletrabajo este mes.";
+ const msg=over?"Has superado el máximo permitido en "+(n-max)+(n-max===1?" día":" días")+".":full?"Has alcanzado el máximo de "+max+" días este mes.":(rest===1?"⚠️ ":"")+"Te quedan "+rest+(rest===1?" día":" días")+" de teletrabajo este mes.";
  $("tth2").textContent="Teletrabajo · "+$("mt").textContent;
  $("tt").innerHTML='<div class="sum tt"><div><div class="sm">Permitidos</div><b class="big">'+max+'</b></div><div><div class="sm">Disfrutados</div><b class="big '+(over?"neg":"")+'">'+n+'</b></div><div><div class="sm">Disponibles</div><b class="big '+(full||over?"zero":"pos")+'">'+Math.max(rest,0)+'</b></div><div><div class="sm">Exceso</div><b class="big '+(over?"neg":"zero")+'">'+Math.max(n-max,0)+'</b>'+(over?'<span class="sm" style="display:block">Días: '+days.slice(max).join(", ")+'</span>':'')+'</div></div><div class="bar '+(over?"over":full?"full":"")+'"><i style="width:'+Math.min(100,Math.round(n/max*100))+'%"></i></div><p class="sm" style="margin:10px 0 0">'+msg+(days.length?" Días: "+days.join(", ")+".":"")+" Total en "+y+": "+Object.keys(TT).filter(k=>k.slice(0,4)===String(y)&&info(k).type==="work").length+" días."+'</p>';
  const t=info(sel),c=$("tele");c.checked=!!TT[sel];c.disabled=t.type!=="work";$("tth").textContent=t.type==="work"?"":"(solo días laborables)";
@@ -547,8 +864,7 @@ function acc(){
 }
 function hoy(){
  const td=today(),i=info(td),odd=i.mk.length%2===1,bar=$("hbar"),f=bar.firstElementChild;
- const openInc=openIncCode(S[td]);
- const selInc=$("incSel").value;
+ const openInc=openIncCode(S[td]),selInc=$("incSel").value;
  if(openInc)$("bt").textContent="Fin "+openInc;
  else if(selInc)$("bt").textContent="Inicio "+selInc;
  else $("bt").textContent=odd?"Marcar salida":"Marcar entrada";
@@ -609,7 +925,6 @@ async function setNota(ds,t){
   catch(e){toast("Error al guardar nota: "+(e&&e.message||e))}
  }
 }
-
 function attachCloudListener(user){
  if(unsub){unsub();unsub=null}
  uid=user.uid;mode="cloud";
@@ -634,7 +949,6 @@ function attachCloudListener(user){
   S=R;TT=TN;NT=NN;saveLocal();render();
  },err=>{toast("Lectura Firestore: "+(err&&err.message||err));mode="local";$("st").textContent="💾 Modo local (sin conexión)"});
 }
-
 function enterLocalMode(){
  if(unsub){unsub();unsub=null}
  uid=null;mode="local";dirty={};tdirty={};ndirty={};
@@ -643,13 +957,11 @@ function enterLocalMode(){
  $("st").textContent="💾 Solo en este navegador";
  render();
 }
-
 function showLogin(msg=""){
  if(unsub){unsub();unsub=null}
  uid=null;
  $("appRoot").hidden=true;$("logout").hidden=true;$("authCard").hidden=false;
- $("authErr").textContent=msg;
- $("st").textContent="🔒 Inicia sesión";
+ $("authErr").textContent=msg;$("st").textContent="🔒 Inicia sesión";
 }
 
 $("authForm").addEventListener("submit",async e=>{
@@ -667,20 +979,14 @@ $("regBtn").onclick=async()=>{
  catch(err){$("authErr").textContent=err&&err.message||"No se pudo crear la cuenta."}
 };
 $("localBtn").onclick=()=>enterLocalMode();
-$("logout").onclick=async()=>{
- if(mode==="cloud"&&auth&&auth.currentUser){await signOut(auth);showLogin()}
- else showLogin();
-};
+$("logout").onclick=async()=>{if(mode==="cloud"&&auth&&auth.currentUser)await signOut(auth);showLogin()};
 
 async function addMark(t,ds,incCode="",withGps=false){
  const o=S[ds]||{},mk=Array.isArray(o.marks)?o.marks:[],inc=getIncMap(o),locs=getLocMap(o);
  if(mk.includes(t)){toast("Esa hora ya está marcada");return}
  if(incCode)inc[t]=incCode;else delete inc[t];
  let gotLoc=false;
- if(withGps){
-  const loc=await getLocation();
-  if(loc){locs[t]=loc;gotLoc=true}
- }
+ if(withGps){const loc=await getLocation();if(loc){locs[t]=loc;gotLoc=true}}
  S[ds]={marks:mk.concat(t).sort(),vac:!!o.vac,inc,locs};
  render();
  toast(incCode?`Marcaje ${t} (${INC_LABELS[incCode]||incCode})`:`Marcaje ${t} añadido`+(gotLoc?" 📍":""));
@@ -689,14 +995,13 @@ async function addMark(t,ds,incCode="",withGps=false){
 $("add").onclick=()=>{
  const v=$("tm").value.trim().replace(".",":"),m=v.match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
  if(!m){toast("Formato de hora: HH:MM");$("tm").focus();return}
- const code=$("incAdd").value;
- $("tm").value="";addMark(p2(m[1])+":"+m[2],sel,code,false);
+ $("tm").value="";addMark(p2(m[1])+":"+m[2],sel,$("incAdd").value,false);
 };
 $("tm").addEventListener("keydown",e=>{if(e.key==="Enter")$("add").click()});
 $("now").onclick=()=>{const n=new Date();pick(today());addMark(p2(n.getHours())+":"+p2(n.getMinutes()),today(),$("incAdd").value,true)};
 $("incSel").onchange=()=>hoy();
 $("gpsToggle").onchange=()=>{try{localStorage.setItem("marcajes_gps",$("gpsToggle").checked?"1":"0")}catch(e){}};
-try{const gv=localStorage.getItem("marcajes_gps");if(gv==="0")$("gpsToggle").checked=false}catch(e){}
+try{if(localStorage.getItem("marcajes_gps")==="0")$("gpsToggle").checked=false}catch(e){}
 
 $("ml").onclick=async e=>{
  const b=e.target.closest("button");if(!b)return;
@@ -714,11 +1019,8 @@ $("ml").oninput=e=>{if(e.target.id==="ei")editV=e.target.value};
 $("pd").onclick=e=>{const b=e.target.closest("[data-p]");if(b)pick(b.dataset.p)};
 $("bt").onclick=()=>{
  const td=today(),n=new Date(),t=p2(n.getHours())+":"+p2(n.getMinutes());
- const openInc=openIncCode(S[td]);
- const code=openInc||$("incSel").value;
- pick(td);
- addMark(t,td,code,true);
- if(openInc)$("incSel").value="";
+ const openInc=openIncCode(S[td]),code=openInc||$("incSel").value;
+ pick(td);addMark(t,td,code,true);if(openInc)$("incSel").value="";
 };
 $("cal").onclick=e=>{const b=e.target.closest("[data-d]");if(b)pick(b.dataset.d)};
 $("dp").onchange=e=>{if(e.target.value)pick(e.target.value)};
@@ -792,14 +1094,8 @@ clk();setInterval(clk,1000);
 window.addEventListener("error",e=>toast("Error: "+e.message));
 $("vf").value=sel;vm();
 
-if(fbReady){
-  onAuthStateChanged(auth,user=>{
-    if(user)attachCloudListener(user);
-    else showLogin();
-  });
-}else{
-  showLogin("Configura FIREBASE_CONFIG en index.html o entra en Modo local.");
-}
+if(fbReady){onAuthStateChanged(auth,user=>{if(user)attachCloudListener(user);else showLogin()})}
+else{showLogin("Configura FIREBASE_CONFIG en index.html o entra en Modo local.")}
 setInterval(()=>{if(editK<0&&!$("appRoot").hidden)render()},30000);
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
